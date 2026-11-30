@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+venv3d/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Generated 3D files and temporary output
+outputs/
+output/
+generated/
+*.stl
+*.obj
+*.glb
+*.ply
+*.pt
+*.pth
+*.safetensors
+
+# Installed AI engine and model files
+Hunyuan3D-2/
+models/
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/*
+!.vscode/launch.json
