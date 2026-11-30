@@ -1,14 +1,22 @@
-# Contributing to Litho Studio
+# Contributing to Litho App Studio
 
-Thank you for your interest in contributing to Litho Studio.
+Thank you for your interest in contributing to Litho App Studio.
 
-Litho Studio is an open-source project, and contributions are welcome. This document explains the basic workflow for contributing code, documentation, bug fixes, and improvements.
+Litho App Studio is a Windows-oriented application for creating printable lithophanes and 3D models. Contributions to the Python backend, frontend, installation scripts, documentation, and user experience are welcome.
 
 ## Before You Start
 
-Please check the existing GitHub issues before starting work.
+Please check the existing GitHub issues before starting work. If you want to propose a new feature, open an issue first so the idea can be discussed.
 
-If you want to work on a new idea, consider opening an issue first so the proposed change can be discussed before implementation.
+## Project Structure
+
+- `backend/` contains the FastAPI backend and lithophane processing code.
+- `frontend/` contains the browser interface and local Three.js files.
+- `backend/requirements.txt` lists the Python dependencies for the backend.
+- `start.bat` starts the application on Windows.
+- `install_3d_engine.bat` installs the optional Hunyuan3D-2mini engine and its dependencies.
+- `download_models.py` helps download the required model files.
+- `README.md` contains installation and usage instructions.
 
 ## Development Setup
 
@@ -19,25 +27,29 @@ git clone https://github.com/hanicore/litho-app-stadio.git
 cd litho-app-stadio
 ```
 
-Install the dependencies:
+For lithophane features only, install the backend dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r backend\requirements.txt
 ```
 
-Run the application:
+On Windows, start the application with:
 
-```bash
-python main.py
+```text
+start.bat
 ```
+
+The application should then be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+The Image to 3D and Text to 3D features require the optional Hunyuan3D-2mini engine, an NVIDIA GPU, additional dependencies, and model files. Follow the instructions in `README.md` and run `install_3d_engine.bat` when you want to install those features.
 
 ## Branches
 
-Do not make changes directly on the `main` branch.
-
-Create a separate branch for your work.
-
-For a new feature:
+Do not make changes directly on the `main` branch. Create a separate branch for your work:
 
 ```bash
 git checkout main
@@ -45,15 +57,13 @@ git pull origin main
 git checkout -b feature/short-description
 ```
 
-For a bug fix:
+For a bug fix, use a branch such as:
 
 ```bash
-git checkout main
-git pull origin main
 git checkout -b fix/short-description
 ```
 
-For documentation changes:
+For documentation changes, use a branch such as:
 
 ```bash
 git checkout -b docs/short-description
@@ -61,42 +71,37 @@ git checkout -b docs/short-description
 
 ## Making Changes
 
-Keep changes focused and easy to review.
+Keep changes focused and easy to review. Before committing, make sure that:
 
-Before committing, make sure that:
+- The application starts correctly with `start.bat`.
+- Backend changes do not break the existing API.
+- Frontend changes work in a modern browser.
+- Documentation is updated when necessary.
+- Temporary files, generated 3D files, virtual environments, model weights, and secrets are not committed.
 
-* The application starts correctly.
-* Your changes do not unnecessarily affect unrelated parts of the project.
-* Existing functionality still works.
-* Documentation is updated when necessary.
-* Temporary files and generated files are not committed.
+Do not commit `.env` files, API tokens, passwords, model files, virtual environments, or generated output files.
+
+## Testing
+
+At minimum, test the affected feature locally. For backend changes, verify that the application starts and that the relevant endpoint responds correctly. For frontend changes, test image upload, preview, and the affected user interface flow when applicable.
+
+If a feature requires the optional 3D engine, clearly state whether it was tested with the real engine and an NVIDIA GPU or only with the basic backend setup.
 
 ## Commit Messages
 
-Use short and descriptive commit messages.
+Use short and descriptive commit messages. Good examples include:
 
-Good examples:
+- `Fix STL export issue`
+- `Improve 3D preview`
+- `Update installation instructions`
+- `Fix image positioning`
+- `Add lithophane validation`
 
-```text
-Fix STL export issue
-Improve 3D preview
-Update installation instructions
-Fix image positioning
-Add contribution documentation
-```
-
-Avoid vague messages such as:
-
-```text
-update
-changes
-fix
-stuff
-```
+Avoid vague messages such as `update`, `changes`, `fix`, or `stuff`.
 
 ## Pull Requests
 
-Push your branch to GitHub:
+Push your feature branch to GitHub:
 
 ```bash
 git push -u origin your-branch-name
@@ -106,60 +111,41 @@ Then open a Pull Request against the `main` branch.
 
 A good Pull Request should explain:
 
-1. What was changed.
-2. Why the change was needed.
-3. How the change was tested.
-4. Any known limitations.
+- What was changed.
+- Why the change was needed.
+- How it was tested.
+- Whether the optional 3D engine was required for testing.
+- Any known limitations.
 
-Please keep Pull Requests focused on one main purpose whenever possible.
+Please keep each Pull Request focused on one main purpose.
 
 ## Bug Reports
 
 When reporting a bug, include:
 
-* A clear description of the problem.
-* Steps to reproduce it.
-* What you expected to happen.
-* What actually happened.
-* Your Python version.
-* Your operating system.
-* Relevant screenshots or error messages when available.
-
-Use the provided GitHub bug report template whenever possible.
+- A clear description of the problem.
+- Steps to reproduce it.
+- What you expected to happen.
+- What actually happened.
+- Your Python version.
+- Your Windows version.
+- Whether an NVIDIA GPU and the optional 3D engine were used.
+- Relevant screenshots or error messages.
 
 ## Feature Requests
 
-Before proposing a feature, check whether a similar request already exists.
-
-A feature request should explain:
-
-* What the feature should do.
-* Why it would be useful.
-* How it could improve the existing workflow.
-
-Use the provided GitHub feature request template.
+Before proposing a feature, check whether a similar request already exists. Describe what the feature should do, why it would be useful, and how it would improve the printing workflow.
 
 ## Code Quality
 
-Keep the code readable and maintainable.
+Prefer clear names, small focused functions, and simple solutions. Avoid unnecessary dependencies. Add comments only when they provide useful context. Keep frontend changes compatible with the local, offline-friendly setup of the project.
 
-Prefer:
+## Project Scope and Licensing
 
-* Clear variable and function names.
-* Small, focused functions.
-* Simple solutions over unnecessary complexity.
-* Comments only where they provide useful context.
-
-Avoid introducing dependencies unless they are actually needed.
-
-## Respect the Existing Project
-
-Litho Studio is intended to remain focused on its core purpose: creating and previewing printable lithophanes.
-
-When contributing, avoid unrelated changes that significantly increase the project's complexity.
+Keep contributions focused on printable lithophanes, 3D model generation, preview, export, installation, and documentation. Review the project README and the Hunyuan3D license information before distributing or selling generated models.
 
 ## Questions
 
-If you are unsure about an implementation, open a GitHub issue or discuss the proposed change before doing a large amount of work.
+If you are unsure about an implementation, open a GitHub issue before making a large change.
 
-Thank you for helping improve Litho Studio.
+Thank you for helping improve Litho App Studio.
